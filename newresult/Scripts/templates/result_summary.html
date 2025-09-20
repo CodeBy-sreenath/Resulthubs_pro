@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Results - Faculty</title>
+    <link rel="stylesheet" href="{% static 'css/result_summary.css' %}">
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Result Hub</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="" class="disabled-link">Previous Results</a></li>
+            <li><a href="">Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="summary-section">
+        <h2>Result Summary</h2>
+        
+        <div class="stats">
+            <p><strong>Total Students:</strong> <span>{{ summary.total_students }}</span></p>
+            <p><strong>Failed Students:</strong> <span>{{ summary.failed_students }}</span></p>
+            <p><strong>Pass Percentage:</strong> <span>{{ summary.pass_percentage }}%</span></p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Failed Subjects</th>
+                    <th>SGPA</th>
+                    <th>CGPA</th>
+                </tr>
+            </thead>
+            <tbody id="resultTable">
+                {% for result in results %}
+                <tr>
+                    <td>{{ result.student.register_number }}</td>
+                    <td>{% if result.grade == 'F' %}{{ result.subject }}{% else %}-{% endif %}</td>
+                    <td>{{ result.earned_credits }}</td>
+                    <td>{% if result.grade != 'F' %}Yes{% else %}No{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Result Hub</p>
+    </footer>
+
+    <script src="{% static 'js/faculty-results.js' %}"></script>
+
+</body>
+</html>

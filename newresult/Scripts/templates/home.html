@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Hub</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <script src="{% static 'js/index.js' %}"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Result Hub</h1>
+    </header>
+    <br>
+    <h2>Welcome, {{ user.username }}!</h2>
+    <p>You are successfully logged in.</p>
+    <br>
+    <br>
+    <nav>
+        <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="{% url 'upload_results' %}">Upload Results</a></li>
+            <li><a href="">Previous Results</a></li>
+            <li><a href="">Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="upload-section">
+        <!-- <h2>Upload Result Sheet</h2> -->
+        <section class="upload-section">
+    <h2>Upload Result Sheet</h2>
+    <form method="POST" enctype="multipart/form-data" action="{% url 'upload_results' %}">
+        {% csrf_token %}
+        <label for="file" class="custom-file-upload">Choose File</label>
+        <input type="file" id="file" name="file" accept=".xlsx, .xls">
+        <button type="submit">Upload</button>
+    </form>
+    {% if success_message %}
+        <p id="successMessage">✅ File uploaded successfully!</p>
+    {% endif %}
+</section>
+
+        <p id="successMessage" style="display: none;">✅ File uploaded successfully!</p>
+    </section>
+
+    <section class="summary-section">
+        <h2>Result Summary</h2>
+        
+        <div class="stats">
+            <p><strong>Total Students:{{ summary.total_students }}</strong> <span id="totalStudents">0</span></p>
+            <p><strong>Failed Students:{{ summary.failed_students }}</strong> <span id="failedStudents">0</span></p>
+            <p><strong>Pass Percentage:{{ summary.pass_percentage }}</strong> <span id="passPercentage">0%</span></p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Register Number</th>
+                    <th>Failed Subjects</th>
+                    <th>SGPA</th>
+                    <th>Passed</th>
+                </tr>
+            </thead>
+           
+            <tbody id="resultTable">
+                {% for result in results %}
+                <tr>
+                    <td>{{ result.student.register_number }}</td>
+                    <td>{% if result.grade == 'F' %}{{ result.subject }}{% else %}-{% endif %}</td>
+                    <td>{{ result.earned_credits }}</td>
+                    <td>{% if result.grade != 'F' %}Yes{% else %}No{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            
+                
+            
+            
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Result Hub</p>
+    </footer>
+
+</body>
+</html>

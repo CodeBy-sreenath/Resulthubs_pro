@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Results - Result Hub</title>
+    <link rel="stylesheet" href="{% static 'css/previous_results.css' %}">
+    <!-- <script src="{% static 'js/previous-results.js' %}" defer></script> -->
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar-container">
+        <div class="title">RESULT HUB</div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="student.html">Home</a></li>
+                <li><a href="previous-results.html">Previous Results</a></li>
+                <li><a href="report-issue.html">Report Issue</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h2>Previous Results</h2>
+
+        <!-- Results Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Semester</th>
+                    <th>Subject</th>
+                    <th>Grade</th>
+                    <th>Earned Credits</th>
+                </tr>
+            </thead>
+            <tbody id="resultsTable">
+                {% for result in results %}
+                <tr>
+                    <td>{{ result.semester }}</td>
+                    <td>{{ result.subject }}</td>
+                    <td>{{ result.grade }}</td>
+                    <td>{{ result.earned_credits }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        
+        <!-- Updated Download Button -->
+        <a href="{% url 'download_marksheet' student.id %}" class="download-btn">Download Marksheet</a>
+    </div>
+
+</body>
+</html>

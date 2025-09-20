@@ -1,0 +1,16 @@
+<form method="POST" enctype="multipart/form-data" action="{% url 'upload_results' %}">
+    {% csrf_token %}
+    <label for="file" class="custom-file-upload">Choose File</label>
+    <input type="file" id="file" name="file" accept=".xlsx, .xls" required>
+    <button type="submit">Upload</button>
+</form>
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: red;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+{% if success_message %}
+    <p id="successMessage" style="color: green;">{{ success_message }}</p>
+{% endif %}

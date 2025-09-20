@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue - Result Hub</title>
+    <link rel="stylesheet" href="{% static 'css/report_issue.css' %}">
+    <style>
+        .message {
+                display: none;
+                color: green;
+                font-weight: bold;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar with Title in Top Left Corner -->
+    <div class="navbar-container">
+        <div class="title">RESULT HUB</div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="student.html">Home</a></li>
+                <li><a href="previous-results.html">Previous Results</a></li>
+                <li><a href="report-issue.html">Report Issue</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h2>Report an Issue</h2>
+        <form id="reportForm" method="post" action="{% url 'report_view' %}">
+            {% csrf_token %}
+            <label for="studentName">Your Name:</label>
+            <input type="text" id="studentName" name="student_name" placeholder="Enter your name" required>
+
+            <label for="registerNumber">Register Number:</label>
+            <input type="text" id="registerNumber" name="register_number" placeholder="Enter your register number" required>
+
+            <label for="issue">Describe the Issue:</label>
+            <textarea id="issue" name="issue_description" placeholder="Explain the error in your result..." required></textarea>
+
+            <button type="submit" class="send-btn">Send Report</button>
+        </form>
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+        <!-- <p class="message" id="successMessage">Your report has been sent successfully!</p> -->
+    </div>
+
+
+    <script src="{% static 'js/report_issue.js' %}"></script>
+</body>
+</html>

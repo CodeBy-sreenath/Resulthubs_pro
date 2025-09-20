@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Result Hub</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="previous-results.html">Previous Results</a></li>
+            <li><a href="report-issue.html">Report Issue</a></li>
+            <li><a href="#" id="logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Student Info Section -->
+    <div class="container">
+        <h2>Student Result Details</h2>
+        <div class="student-info">
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <p><strong>Register Number:</strong> {{ student.register_number }}</p>
+            <p><strong>SGPA:</strong> {{ student.sgpa }}</p>
+            <p><strong>CGPA:</strong> {{ student.cgpa }}</p>
+            <p><strong>Earned Credits:</strong> {{ student.earned_credits }}</p>
+        </div>
+
+        <!-- Results Table -->
+        <h3 style="color: white;">Subject-wise Grades</h3>
+        <table>
+            <thead>
+                {% for result in student_results %}
+                <tr>
+                    <td>{{ result.subject_code }}</td>
+                    <td>{{ result.subject_name }}</td>
+                    <td>{{ result.grade }}</td>
+                    <td>{{ result.earned_credits }}</td>
+                </tr>
+                {% endfor %}
+            </thead>
+            <tbody id="resultsTable">
+                <!-- Data will be dynamically inserted from backend -->
+            </tbody>
+        </table>
+
+        <!-- Download Marksheet Button -->
+        <div class="download-section">
+            <a href="{% url 'download_marksheet' student.id %}" class="download-btn">Download Marksheet</a>
+        </div>
+    </div>
+
+    <script src="{% static 'js/student.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>
